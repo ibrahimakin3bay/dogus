@@ -18,8 +18,20 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        fixed {
+            def ks = System.getenv("KS_FILE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("KS_PASSWORD")
+                keyAlias "kaptansafak"
+                keyPassword System.getenv("KS_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("KS_FILE")) { signingConfig signingConfigs.fixed } else { signingConfig signingConfigs.debug }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

@@ -28,14 +28,25 @@ jobs:
           npm ci
           npx cap sync android
 
-      - name: APK derle
+      - name: APK derle (sabit imza varsa onunla)
         working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon -PbuildNumber=${{ github.run_number }}
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kaptansafak.jks"
+            export KS_FILE="$RUNNER_TEMP/kaptansafak.jks"
+            export KS_PASSWORD="$KEYSTORE_PASSWORD"
+            echo "Sabit imza kullaniliyor"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret yok, gecici imza kullaniliyor"
+          fi
+          ./gradlew assembleRelease --no-daemon -PbuildNumber=${{ github.run_number }}
 
       - name: APK dosyasını adlandır
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Kaptan-Safak.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Kaptan-Safak.apk
 
       - uses: actions/upload-artifact@v4
         with:
