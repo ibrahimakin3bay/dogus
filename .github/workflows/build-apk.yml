@@ -1,0 +1,42 @@
+name: APK oluştur
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Paketleri kur ve web dosyalarını kopyala
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: APK dosyasını adlandır
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Kaptan-Safak.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kaptan-Safak-APK
+          path: Kaptan-Safak.apk

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c3557">
+<title>Kaptan Şafak – Doğuş Basketbol Kuralları</title>
+<style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/baloo-2-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/baloo-2-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body{padding-top:env(safe-area-inset-top)}
+</style>
+<style>
+:root{
+  --navy:#1c3557; --navy2:#2a4c78; --orange:#ff7a1a; --sun:#ffc53d;
+  --bg:#fff7ec; --ink:#16213a; --green:#22b573; --red:#ef4444; --card:#ffffff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.logo{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;border:2px solid #fff}
+.club{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 6px 16px rgba(28,53,87,.1)}
+.club img{width:84px;height:84px;flex:none}
+.club b{font-size:20px;color:var(--navy);display:block;line-height:1.1}
+.club span{color:#e14b3b;font-weight:700}
+.logo img{width:100%;height:100%;object-fit:contain}
+.htitle{flex:1;line-height:1.05}
+.htitle b{font-size:20px;display:block}
+.htitle span{font-size:13px;opacity:.85}
+.iconbtn{background:rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:14px;font-size:22px}
+.stars{background:var(--sun);color:var(--navy);font-weight:800;border-radius:14px;padding:6px 10px;font-size:16px}
+
+main{flex:1;padding:16px}
+.screen{display:none;animation:pop .35s ease}
+.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Character + bubble */
+.hero{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
+.char{width:120px;flex:none;animation:bounce 1.6s ease-in-out infinite}
+.char.talk .mouth{animation:talk .25s infinite alternate}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
+.mouth{transform-origin:60px 78px}
+.bubble{background:#fff;border-radius:20px;padding:14px 16px;font-size:18px;line-height:1.3;box-shadow:0 6px 18px rgba(11,42,91,.12);position:relative;flex:1}
+.bubble:after{content:"";position:absolute;left:-10px;bottom:22px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+
+/* Menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:22px;padding:18px 12px;text-align:center;box-shadow:0 6px 16px rgba(11,42,91,.1);font-size:18px;font-weight:700;color:var(--navy);transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile .em{font-size:44px;display:block;margin-bottom:4px}
+.tile small{display:block;font-weight:500;color:#5b6475;font-size:13px}
+.tile.wide{grid-column:span 2;background:linear-gradient(135deg,var(--orange),#ff9b45);color:#fff}
+.tile.wide small{color:#fff;opacity:.9}
+
+.namebox{background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(11,42,91,.08)}
+.namebox label{font-weight:700;color:var(--navy)}
+.row{display:flex;gap:8px;margin-top:6px}
+input,select{font-family:inherit;font-size:18px;padding:10px 12px;border-radius:14px;border:2px solid #e3e7ef;flex:1;min-width:0}
+.btn{background:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 18px;border-radius:16px}
+.btn.orange{background:var(--orange)}
+.btn.ghost{background:#e9eef7;color:var(--navy)}
+.btn.green{background:var(--green)}
+
+/* Lessons */
+.lesson{background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 20px rgba(11,42,91,.1);text-align:center}
+.lesson h2{margin:4px 0 6px;color:var(--navy);font-size:26px}
+.lesson .step{color:var(--orange);font-weight:800}
+.scene{height:170px;margin:8px 0 10px;border-radius:18px;background:linear-gradient(#ffe2c2,#f6c48e);position:relative;overflow:hidden}
+.lesson p{font-size:19px;line-height:1.35;margin:8px 0}
+.tip{background:#eef6ff;border-radius:14px;padding:10px;font-size:16px;color:var(--navy);margin-top:8px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#d6dcea}
+.dot.on{background:var(--orange)}
+.dot.done{background:var(--green)}
+
+/* Quiz */
+.q{background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 20px rgba(11,42,91,.1)}
+.q h3{font-size:22px;margin:4px 0 12px;color:var(--navy);line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{background:#f2f5fb;border-radius:16px;padding:14px;font-size:18px;text-align:left;color:var(--ink);font-weight:600;border:3px solid transparent}
+.opt.right{background:#dcfce7;border-color:var(--green)}
+.opt.wrong{background:#fee2e2;border-color:var(--red)}
+.progress{height:12px;background:#e3e7ef;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--orange),var(--sun));transition:width .3s}
+.feedback{margin-top:12px;font-size:17px;min-height:24px}
+.big{font-size:60px;text-align:center}
+
+/* Referee signals */
+.signals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sig{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 6px 14px rgba(11,42,91,.08)}
+.sig svg{width:100%;height:110px}
+.sig b{color:var(--navy);font-size:17px;display:block}
+.sig small{color:#5b6475;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:16px;font-size:17px;transition:transform .3s;z-index:20;max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.note{font-size:14px;color:#5b6475;text-align:center;margin-top:16px}
+.hidden{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{background:#eef2f8;color:var(--navy);font-weight:700;font-size:16px;padding:8px 14px;border-radius:999px;border:3px solid transparent}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--sun)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.tab{background:#fff;color:var(--navy);font-weight:700;font-size:15px;padding:8px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 3px 8px rgba(28,53,87,.08)}
+.tab.on{background:#e14b3b;color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:6px 0 12px;text-align:center}
+.pod{border-radius:16px 16px 6px 6px;color:#fff;padding:8px 4px;font-weight:800;min-width:0}
+.pod .nm{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .md{font-size:34px;line-height:1}
+.pod .vl{font-size:14px;opacity:.95}
+.p1{background:linear-gradient(#f7b500,#e39a00);min-height:150px}
+.p2{background:linear-gradient(#9aa7b8,#7d8a9c);min-height:120px}
+.p3{background:linear-gradient(#d9894a,#b96a2c);min-height:100px}
+.lb{background:#fff;border-radius:20px;box-shadow:0 6px 16px rgba(28,53,87,.08);overflow:hidden}
+.lrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #eef1f6;font-size:17px}
+.lrow:last-child{border-bottom:0}
+.lrow.me{background:#fff4e0}
+.rk{width:30px;font-weight:800;color:#e14b3b;text-align:center}
+.lname{flex:1;font-weight:700;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lname small{color:#7b8496;font-weight:600;margin-left:6px}
+.lval{font-weight:800;color:var(--navy)}
+.del{background:#fee2e2;color:#b91c1c;border-radius:10px;width:36px;height:36px;font-size:16px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.badge{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 5px 12px rgba(28,53,87,.08)}
+.badge svg{width:76px;height:85px}
+.badge b{display:block;color:var(--navy);font-size:15px;line-height:1.1}
+.badge small{display:block;color:#7b8496;font-size:12.5px;line-height:1.2;margin-top:3px}
+.badge.locked b{color:#8a93a3}
+.sec{color:var(--navy);margin:16px 4px 8px;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(15,25,45,.55);display:none;place-items:center;z-index:25;padding:20px}
+.modal.show{display:grid}
+.mcard{background:#fff;border-radius:28px;padding:22px;text-align:center;max-width:340px;width:100%;animation:pop .4s ease}
+.mcard svg{width:150px;height:168px;animation:bounce 1.6s ease-in-out infinite}
+.mcard h2{margin:6px 0 2px;color:var(--navy);font-size:28px}
+#gameWrap{background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 20px rgba(28,53,87,.1)}
+#court{width:100%;display:block;border-radius:16px;touch-action:manipulation;background:#f3c58d}
+.ghud{display:flex;justify-content:space-between;font-weight:800;color:var(--navy);font-size:18px;padding:4px 6px 8px}
+.ghud span b{color:#e14b3b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* scene animations */
+.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffa25a,#e8600a);border:2px solid #7a3205}
+.ball:before,.ball:after{content:"";position:absolute;inset:0;border-radius:50%}
+.ball:before{border-left:2px solid #7a3205;border-right:2px solid #7a3205;transform:scaleX(.45)}
+.ball:after{border-top:2px solid #7a3205;top:50%;height:0}
+.hoop{position:absolute;right:30px;top:30px;width:70px}
+.dribble{left:calc(50% - 17px);animation:drib .6s ease-in infinite alternate}
+@keyframes drib{from{top:30px}to{top:120px}}
+.shoot{animation:shoot 2s ease-in-out infinite}
+@keyframes shoot{0%{left:30px;top:120px}50%{left:55%;top:5px}80%,100%{left:calc(100% - 82px);top:50px}}
+.line{position:absolute;background:#fff}
+.timer{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;font-weight:800;color:var(--navy)}
+.foot{position:absolute;font-size:30px;opacity:0;animation:step 2.4s infinite}
+@keyframes step{0%,10%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
+.out{animation:out 2.2s ease-in-out infinite}
+@keyframes out{0%{left:40%;top:70px}100%{left:calc(100% + 10px);top:90px}}
+.whistle{position:absolute;inset:0;display:grid;place-items:center;font-size:80px;animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.paint{position:absolute;left:0;top:35px;width:110px;height:100px;background:rgba(11,42,91,.25);border:3px solid #fff;border-left:0}
+.player{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;border:3px solid #fff}
+.p-red{background:#d6303b}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" id="logoBox" title="Logo"></div>
+    <div class="htitle"><b>Kaptan Şafak</b><span>Doğuş Basketbol Gaziantep • Kural Okulu</span></div>
+    <div class="stars" id="stars">⭐ 0</div>
+    <button class="iconbtn" id="soundBtn" aria-label="Sesi aç/kapat">🔊</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="char" id="charHome"></div>
+        <div class="bubble" id="homeBubble">Merhaba! Ben <b>Kaptan Şafak</b>! Doğuş'un sabah güneşi gibi doğan basketbol topuyum. Hadi kuralları birlikte öğrenelim! 🏀</div>
+      </div>
+
+      <div class="club"><img id="clubImg" alt="Doğuş Basketbol logosu"><div><b>Doğuş Basketbol</b><span>Gaziantep • U10 &amp; U12</span></div></div>
+      <div class="namebox">
+        <label>Kim oynuyor?</label>
+        <div class="chips" id="playerChips"></div>
+        <div class="row">
+          <input id="nameInput" placeholder="Yeni oyuncu adı" maxlength="20">
+          <select id="teamSel"><option>U10</option><option>U12</option></select>
+        </div>
+        <div class="row"><button class="btn orange" id="saveName" style="flex:1">Oyuncu Ekle 👋</button></div>
+      </div>
+
+      <div class="menu">
+        <button class="tile wide" data-go="lessons"><span class="em">📚</span>Kural Dersleri<small>Kaptan Şafak anlatsın</small></button>
+        <button class="tile" data-go="quiz"><span class="em">❓</span>Bilgi Yarışması<small>Yıldız topla</small></button>
+        <button class="tile" data-go="ref"><span class="em">🧑‍⚖️</span>Hakem Ol!<small>Doğru kararı ver</small></button>
+        <button class="tile" data-go="signals"><span class="em">🙌</span>Hakem İşaretleri<small>Kolları öğren</small></button>
+        <button class="tile" data-go="game"><span class="em">🎯</span>Atış Oyunu<small>Doğru anda bas!</small></button>
+        <button class="tile wide" data-go="board" style="background:linear-gradient(135deg,#1c3557,#2a4c78)"><span class="em">🏆</span>Takım Sıralaması<small>Kim en iyi Doğuşlu?</small></button>
+        <button class="tile" data-go="badges"><span class="em">🏅</span>Rozetlerim<small>Topla, koleksiyon yap</small></button>
+        <button class="tile" data-go="settings"><span class="em">⚙️</span>Ayarlar<small>Logo ve ses</small></button>
+      </div>
+      <p class="note">Küçük yaş liglerinde (U10, U12) bazı kurallar biraz farklı olabilir. Emin olmadığın bir şeyi antrenörüne sor! 💙</p>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="screen" id="lessons">
+      <div class="lesson">
+        <div class="step" id="lStep"></div>
+        <h2 id="lTitle"></h2>
+        <div class="scene" id="lScene"></div>
+        <p id="lText"></p>
+        <div class="tip" id="lTip"></div>
+        <div class="nav">
+          <button class="btn ghost" id="lPrev">◀ Geri</button>
+          <button class="btn ghost" id="lSpeak">🔊 Tekrar</button>
+          <button class="btn orange" id="lNext">İleri ▶</button>
+        </div>
+        <div class="dots" id="lDots"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="quiz">
+      <div class="progress"><div id="qBar" style="width:0"></div></div>
+      <div class="q" id="qBox"></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- REFEREE GAME -->
+    <section class="screen" id="ref">
+      <div class="progress"><div id="rBar" style="width:0"></div></div>
+      <div class="q" id="rBox"></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- SIGNALS -->
+    <section class="screen" id="signals">
+      <div class="hero">
+        <div class="char" id="charSig"></div>
+        <div class="bubble">Bir karta dokun, ben anlatayım! Sonra sen de aynısını yap. 🙌</div>
+      </div>
+      <div class="signals" id="sigGrid"></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- SHOOTING GAME -->
+    <section class="screen" id="game">
+      <div id="gameWrap">
+        <div class="ghud"><span>Sayı: <b id="gScore">0</b></span><span>⏱️ <b id="gTime">45</b></span><span>Rekor: <b id="gBest">0</b></span></div>
+        <canvas id="court" width="360" height="440"></canvas>
+        <p id="gMsg" style="text-align:center;font-size:17px;margin:8px 0 4px">Güç çubuğu yeşildeyken <b>ekrana dokun</b>!</p>
+        <div class="row"><button class="btn orange" id="gStart" style="flex:1">Başla 🏀</button></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section class="screen" id="board">
+      <div class="tabs" id="metricTabs"></div>
+      <div class="tabs" id="teamTabs"></div>
+      <div class="podium" id="podium"></div>
+      <div class="lb" id="lbList"></div>
+      <p class="note" id="lbNote"></p>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="lbEdit" style="flex:1">✏️ Oyuncuları düzenle</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="screen" id="badges">
+      <div class="namebox" id="bdHead" style="font-size:18px"></div>
+      <div class="namebox" id="bdNext" style="font-size:16px"></div>
+      <h3 class="sec">Rütbe Rozetleri</h3>
+      <div class="badges" id="bdRank"></div>
+      <h3 class="sec">Görev Rozetleri</h3>
+      <div class="badges" id="bdTask"></div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="settings">
+      <div class="namebox">
+        <label>Kulüp logosu</label>
+        <p style="margin:4px 0 8px;font-size:15px;color:#5b6475">Doğuş Basketbol'un logosunu telefondan ya da bilgisayardan seç.</p>
+        <div class="row">
+          <input type="file" id="logoFile" accept="image/*" style="font-size:15px">
+        </div>
+        <div class="row"><button class="btn ghost" id="logoReset" style="flex:1">Kulüp logosuna geri dön</button></div>
+      </div>
+      <div class="namebox">
+        <label>Sesli anlatım</label>
+        <div class="row">
+          <select id="voiceSel"></select>
+        </div>
+        <div class="row">
+          <label style="flex:1;font-weight:500">Hız</label>
+          <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.95">
+        </div>
+        <div class="row"><button class="btn orange" id="testVoice" style="flex:1">🔊 Sesi dene</button></div>
+        <p id="voiceNote" style="font-size:14px;color:#5b6475"></p>
+      </div>
+      <div class="namebox">
+        <label>İlerleme (seçili oyuncu)</label>
+        <div class="row"><button class="btn ghost" id="resetAll" style="flex:1">Bu oyuncunun puanlarını sıfırla</button></div>
+      </div>
+      <div class="row"><button class="btn ghost" data-go="home" style="flex:1">🏠 Ana Sayfa</button></div>
+    </section>
+  </main>
+</div>
+<div class="modal" id="badgeModal"><div class="mcard"><div style="color:#e14b3b;font-weight:800">YENİ ROZET!</div><div id="bmArt"></div><h2 id="bmName"></h2><p id="bmNeed" style="color:#5b6475;margin:0 0 14px"></p><button class="btn orange" id="bmOk" style="width:100%">Harika! 🎉</button></div></div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
+
+<script>
+/* ---------- Storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('safak_'+k); return v===null? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('safak_'+k, JSON.stringify(v)); }catch(e){} }
+};
+let state = {
+  name: store.get('name',''), team: store.get('team','U10'),
+  stars: store.get('stars',0), done: store.get('done',[]),
+  sound: store.get('sound',true), rate: store.get('rate',0.95), voice: store.get('voice',''),
+  logo: store.get('logo','')
+};
+
+/* ---------- Character SVG: Kaptan Şafak ---------- */
+function charSVG(){
+  let rays='';
+  for(let i=0;i<12;i++){ rays+=`<polygon points="60,2 66,16 54,16" fill="#ffc53d" transform="rotate(${i*30} 60 60)"/>`; }
+  return `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+   <g>${rays}</g>
+   <circle cx="60" cy="60" r="42" fill="#e8642a" stroke="#7a3205" stroke-width="3"/>
+   <path d="M60 18 V46 M30 30 Q42 40 36 48 M90 30 Q78 40 84 48" stroke="#7a3205" stroke-width="2.5" fill="none"/>
+   <rect x="19" y="32" width="82" height="13" rx="6" fill="#e14b3b"/>
+   <rect x="19" y="43" width="82" height="3" fill="#1c3557"/>
+   <text x="60" y="42.5" font-size="9" fill="#fff" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800">DOĞUŞ</text>
+   <circle cx="46" cy="58" r="9" fill="#fff"/><circle cx="74" cy="58" r="9" fill="#fff"/>
+   <circle cx="48" cy="60" r="4.5" fill="#16213a"/><circle cx="76" cy="60" r="4.5" fill="#16213a"/>
+   <circle cx="49.5" cy="58.5" r="1.4" fill="#fff"/><circle cx="77.5" cy="58.5" r="1.4" fill="#fff"/>
+   <circle cx="35" cy="70" r="5" fill="#ff9d9d" opacity=".7"/><circle cx="85" cy="70" r="5" fill="#ff9d9d" opacity=".7"/>
+   <ellipse class="mouth" cx="60" cy="74" rx="10" ry="5.5" fill="#7a1d0a"/>
+   <path d="M22 80 Q60 106 98 80 L94 92 Q60 114 26 92 Z" fill="#1c3557"/>
+   <path d="M24 86 Q60 110 96 86" stroke="#e14b3b" stroke-width="2.5" fill="none"/>
+   <text x="60" y="100" font-size="11" fill="#fff" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800">10</text>
+   <path d="M40 104 L33 130 M80 104 L87 130" stroke="#1c3557" stroke-width="8" stroke-linecap="round"/>
+   <path d="M17 134 Q20 124 34 127 L38 136 Z" fill="#e14b3b"/><path d="M103 134 Q100 124 86 127 L82 136 Z" fill="#e14b3b"/>
+   <rect x="16" y="134" width="23" height="4" rx="2" fill="#fff"/><rect x="81" y="134" width="23" height="4" rx="2" fill="#fff"/>
+   <path d="M20 64 Q6 48 14 34" stroke="#e8642a" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <path d="M100 64 Q114 48 106 34" stroke="#e8642a" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <rect x="8" y="40" width="10" height="6" rx="2" fill="#e14b3b" transform="rotate(-25 13 43)"/>
+   <rect x="102" y="40" width="10" height="6" rx="2" fill="#e14b3b" transform="rotate(25 107 43)"/>
+  </svg>`;
+}
+document.getElementById('charHome').innerHTML = charSVG();
+document.getElementById('charSig').innerHTML = charSVG();
+
+/* ---------- Logo ---------- */
+const CLUB_LOGO = 'data:image/webp;base64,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';
+const defaultLogo = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="50" cy="50" r="48" fill="#0b2a5b"/>
+ <circle cx="50" cy="58" r="22" fill="#ff7a1a"/>
+ <path d="M28 58 H72 M50 36 V80 M36 42 Q46 58 36 74 M64 42 Q54 58 64 74" stroke="#7a3205" stroke-width="2" fill="none"/>
+ <path d="M14 58 A36 36 0 0 1 86 58" stroke="#ffc53d" stroke-width="4" fill="none"/>
+ <text x="50" y="27" font-size="15" fill="#fff" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800">DOĞUŞ</text>
+</svg>`;
+function renderLogo(){
+  const box=document.getElementById('logoBox');
+  box.innerHTML = `<img src="${state.logo || CLUB_LOGO}" alt="Doğuş Basketbol logosu">`;
+  const ci=document.getElementById('clubImg'); if(ci) ci.src = state.logo || CLUB_LOGO;
+}
+renderLogo();
+document.getElementById('logoFile').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const img=new Image(); const r=new FileReader();
+  r.onload=()=>{ img.onload=()=>{
+      const c=document.createElement('canvas'); const s=256; c.width=s;c.height=s;
+      const ctx=c.getContext('2d'); const k=Math.min(s/img.width,s/img.height);
+      ctx.drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);
+      state.logo=c.toDataURL('image/png'); store.set('logo',state.logo); renderLogo(); toast('Logo eklendi! 🎉');
+    }; img.src=r.result; };
+  r.readAsDataURL(f);
+});
+document.getElementById('logoReset').onclick=()=>{state.logo='';store.set('logo','');renderLogo();};
+
+/* ---------- Speech (web + Android native) ---------- */
+const CAP = window.Capacitor;
+const IS_NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const NTTS = IS_NATIVE && CAP.Plugins ? CAP.Plugins.TextToSpeech : null;
+let voices=[];
+function loadVoices(){
+  const note=document.getElementById('voiceNote'), sel=document.getElementById('voiceSel');
+  if(NTTS){
+    sel.style.display='none';
+    note.textContent='Telefonun Türkçe sesi kullanılıyor. Ses gelmezse: Ayarlar → Erişilebilirlik → Metin okuma → Google motoru → Türkçe.';
+    return;
+  }
+  if(!('speechSynthesis' in window)){ note.textContent='Bu cihaz sesli okumayı desteklemiyor.'; return; }
+  voices = speechSynthesis.getVoices();
+  const tr = voices.filter(v=>v.lang && v.lang.toLowerCase().startsWith('tr'));
+  const list = tr.length? tr : voices;
+  sel.innerHTML = list.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+  if(state.voice && list.some(v=>v.name===state.voice)) sel.value=state.voice;
+  note.textContent = tr.length ? 'Türkçe ses bulundu ✅' : 'Bu cihazda Türkçe ses bulunamadı. Telefon ayarlarından Türkçe "metin okuma" sesini indirebilirsin.';
+}
+loadVoices();
+if(!NTTS && 'speechSynthesis' in window){ speechSynthesis.onvoiceschanged=loadVoices; }
+document.getElementById('voiceSel').onchange=e=>{state.voice=e.target.value;store.set('voice',state.voice);};
+document.getElementById('rate').value=state.rate;
+document.getElementById('rate').oninput=e=>{state.rate=+e.target.value;store.set('rate',state.rate);};
+
+function talking(on){ document.querySelectorAll('.char').forEach(c=>c.classList.toggle('talk',on)); }
+function stopSpeak(){
+  try{ if(NTTS) NTTS.stop(); else if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  talking(false);
+}
+let speakId=0;
+function speak(text){
+  if(!state.sound) return;
+  const clean = text.replace(/<[^>]+>/g,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'');
+  if(NTTS){
+    const my=++speakId;
+    Promise.resolve(NTTS.stop()).catch(()=>{}).then(()=>{
+      if(my!==speakId) return;
+      talking(true);
+      return NTTS.speak({text:clean, lang:'tr-TR', rate:state.rate, pitch:1.15, volume:1, category:'playback'});
+    }).catch(()=>{}).finally(()=>{ if(my===speakId) talking(false); });
+    return;
+  }
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang='tr-TR'; u.rate=state.rate; u.pitch=1.15;
+  const v = voices.find(v=>v.name===state.voice) || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('tr'));
+  if(v) u.voice=v;
+  talking(true);
+  u.onend=u.onerror=()=>talking(false);
+  speechSynthesis.speak(u);
+}
+document.getElementById('testVoice').onclick=()=>speak('Merhaba! Ben Kaptan Şafak. Hadi basketbol oynayalım!');
+const soundBtn=document.getElementById('soundBtn');
+function renderSound(){ soundBtn.textContent = state.sound?'🔊':'🔇'; }
+renderSound();
+soundBtn.onclick=()=>{ state.sound=!state.sound; store.set('sound',state.sound); renderSound(); if(!state.sound) stopSpeak(); };
+
+/* ---------- Sound effects (WebAudio) ---------- */
+let actx;
+function beep(type){
+  if(!state.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = type==='ok' ? [523,659,784] : type==='no' ? [300,220] : [880];
+    notes.forEach((f,i)=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type = type==='whistle' ? 'square':'triangle'; o.frequency.value=f;
+      g.gain.setValueAtTime(.18, actx.currentTime+i*.12);
+      g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+i*.12+.25);
+      o.connect(g); g.connect(actx.destination); o.start(actx.currentTime+i*.12); o.stop(actx.currentTime+i*.12+.3);
+    });
+  }catch(e){}
+}
+
+/* ---------- Helpers ---------- */
+function toast(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
+function addStars(n){ state.stars+=n; store.set('stars',state.stars); syncPlayer(); renderStars(); }
+function renderStars(){ document.getElementById('stars').textContent='⭐ '+state.stars; }
+renderStars();
+function who(){ return state.name ? state.name : 'şampiyon'; }
+
+function confetti(){
+  const c=document.getElementById('confetti'), ctx=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=['#ff7a1a','#ffc53d','#0b2a5b','#22b573','#fff'];
+  const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,vy:2+Math.random()*3,vx:-1+Math.random()*2,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0; (function f(){ ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.r,p.r*1.6);});
+    if(++t<160) requestAnimationFrame(f); else ctx.clearRect(0,0,c.width,c.height); })();
+}
+
+/* ---------- Navigation ---------- */
+let curScreen='home';
+function go(id){
+  curScreen=id;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  stopSpeak();
+  if(id==='lessons') showLesson(lessonIdx);
+  if(id==='quiz') startQuiz();
+  if(id==='ref') startRef();
+  if(id==='board') renderBoard(true);
+  if(id==='badges') renderBadges();
+  if(id==='game') gameShow(); else gameStop();
+  if(id==='home') speak(document.getElementById('homeBubble').textContent);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+/* ---------- Greeting ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function greet(){
+  const b=document.getElementById('homeBubble');
+  if(state.name) b.innerHTML = `Selam <b>${esc(state.name)}</b>! Doğuş ${esc(state.team)} takımının yıldızı! Bugün hangi kuralı öğrenmek istersin? 🏀`;
+  else b.innerHTML = "Merhaba! Ben <b>Kaptan Şafak</b>! Doğuş'un sabah güneşi gibi doğan basketbol topuyum. Hadi kuralları birlikte öğrenelim! 🏀";
+}
+
+/* ---------- Lessons ---------- */
+const hoopSVG = `<svg class="hoop" viewBox="0 0 70 60"><rect x="52" y="0" width="6" height="60" fill="#555"/><rect x="20" y="2" width="40" height="28" fill="#fff" stroke="#d6303b" stroke-width="3"/><rect x="0" y="30" width="40" height="5" rx="2" fill="#d6303b"/><path d="M3 35 L10 56 L30 56 L37 35" stroke="#fff" stroke-width="2" fill="none"/></svg>`;
+const lessons = [
+ { t:'Basketbol Nedir?', s:`<div class="player" style="left:20%;top:60px">1</div><div class="player" style="left:35%;top:110px">2</div><div class="player p-red" style="left:60%;top:50px">1</div><div class="player p-red" style="left:72%;top:110px">2</div><div class="ball dribble"></div>`,
+   p:'Basketbol iki takımın oynadığı bir oyundur. Sahada her takımdan beş oyuncu olur. Amacımız topu rakibin potasına atmak, kendi potamızı da korumaktır!',
+   tip:'Takım oyunudur: Pas vermek, tek başına oynamaktan daha güçlüdür!' },
+ { t:'Kaç Sayı?', s:`${hoopSVG}<div class="ball shoot"></div>`,
+   p:'Normal bir atış iki sayıdır. Üç sayı çizgisinin dışından atarsan üç sayı alırsın. Serbest atış ise bir sayıdır.',
+   tip:'Hatırla: 1 serbest atış, 2 normal atış, 3 uzaktan atış!' },
+ { t:'Top Sürme', s:`<div class="ball dribble"></div><div style="position:absolute;bottom:6px;left:0;right:0;font-size:26px">✋</div>`,
+   p:'Topla birlikte koşmak ya da yürümek istiyorsan, topu tek elle yere vurarak sürmelisin. Buna dripling denir.',
+   tip:'İpucu: Topa değil, sahaya bak! Böylece arkadaşlarını görürsün.' },
+ { t:'Adım Kuralı', s:`<div class="foot" style="left:20%;top:100px;animation-delay:0s">👣</div><div class="foot" style="left:42%;top:70px;animation-delay:.4s">👣</div><div class="foot" style="left:64%;top:100px;animation-delay:.8s;filter:hue-rotate(140deg)">❌</div>`,
+   p:'Top elindeyken, top sürmeden en fazla iki adım atabilirsin. Daha fazla adım atarsan hakem düdük çalar ve top rakibe geçer. Hakem bunu kollarını birbirinin etrafında döndürerek gösterir.',
+   tip:'Turnike atarken "bir, iki, zıpla!" diye say.' },
+ { t:'Çift Dripling', s:`<div class="ball" style="left:30%;top:60px"></div><div class="ball" style="left:58%;top:60px"></div><div class="whistle" style="font-size:54px;top:60px">🚫</div>`,
+   p:'Topu sürmeyi bitirip iki elinle tuttuktan sonra, tekrar sürmeye başlayamazsın. İki elle aynı anda top sürmek de yasaktır. Bunun adı çift driplingdir.',
+   tip:'Topu tuttuysan: Ya pas ver, ya da şut at!' },
+ { t:'Faul', s:`<div class="whistle">📣</div>`,
+   p:'Rakibi itmek, tutmak, ona vurmak ya da çelme takmak fauldür. Hakem her faulü yazar. Bir maçta beş faul yapan oyuncu oyundan çıkar ve bir daha giremez.',
+   tip:'Topa oyna, oyuncuya değil! İyi savunma ayaklarla yapılır.' },
+ { t:'Serbest Atış', s:`${hoopSVG}<div class="player" style="left:40px;top:110px">7</div><div class="ball" style="left:80px;top:100px"></div>`,
+   p:'Şut atarken sana faul yapılırsa serbest atış kazanırsın. Serbest atış çizgisinden, kimse seni engellemeden atarsın. Her başarılı serbest atış bir sayıdır.',
+   tip:'Derin nefes al, dizlerini bük, bileğini kır. Şimdi at! 🎯' },
+ { t:'Top Dışarıda (Out)', s:`<div class="line" style="right:30px;top:0;bottom:0;width:6px"></div><div class="ball out"></div>`,
+   p:'Top ya da topu tutan oyuncu saha çizgisine veya dışarıya değerse, top dışarı çıkmış olur ve rakip takıma geçer. Unutma, çizginin kendisi de dışarı sayılır!',
+   tip:'Çizgiye basmamak için ayaklarına dikkat et.' },
+ { t:'Üç Saniye Kuralı', s:`<div class="paint"></div><div class="player" style="left:50px;top:70px">5</div><div class="timer" id="t3">3</div>`,
+   p:'Hücumdayken, rakibin potasının altındaki boyalı alanda üç saniyeden fazla duramazsın. Gir, topu iste ve çık!',
+   tip:'Boyalı alan = "sıcak kum". Uzun süre durma! 🔥' },
+ { t:'Sekiz Saniye ve Geri Saha', s:`<div class="line" style="left:50%;top:0;bottom:0;width:6px"></div><div class="player" style="left:15%;top:70px">3</div><div class="timer" id="t8" style="justify-content:end;padding-right:30px">8</div>`,
+   p:'Top takımına geçince sekiz saniye içinde orta çizgiyi geçmelisin. Orta çizgiyi geçtikten sonra da topu tekrar kendi yarı sahana götüremezsin. Buna geri saha denir.',
+   tip:'Hızlı ol ama acele etme! Pas da topu hızlıca ileri taşır.' },
+ { t:'Yirmi Dört Saniye', s:`<div class="timer" id="t24">24</div>`,
+   p:'Takımın topu aldığında, yirmi dört saniye içinde potaya şut atmalısın. Atılan top en azından çembere değmeli. Süre biterse top rakibe geçer.',
+   tip:'Salondaki büyük saati takip et ⏱️' },
+ { t:'Centilmenlik (Fair Play)', s:`<div class="whistle" style="animation:none">🤝</div>`,
+   p:'Gerçek bir Doğuşlu, hakeme ve rakibine saygı gösterir. Maç sonunda tokalaşırız. Hakeme itiraz etmek ya da kötü davranmak teknik faul olarak cezalandırılabilir.',
+   tip:'Kazanınca alçakgönüllü ol, kaybedince yeniden çalış! 💙🧡' },
+];
+let lessonIdx = 0, timers=[];
+function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
+function countdown(id,from){
+  const el=document.getElementById(id); if(!el) return; let n=from;
+  timers.push(setInterval(()=>{ n = n<=0 ? from : n-1; el.textContent=n; el.style.color = n<=1? '#ef4444':'#0b2a5b'; }, from>10? 250 : 900));
+}
+function showLesson(i){
+  clearTimers();
+  lessonIdx=i; const L=lessons[i];
+  document.getElementById('lStep').textContent=`Ders ${i+1} / ${lessons.length}`;
+  document.getElementById('lTitle').textContent=L.t;
+  document.getElementById('lScene').innerHTML=L.s;
+  document.getElementById('lText').textContent=L.p;
+  document.getElementById('lTip').textContent='💡 '+L.tip;
+  document.getElementById('lPrev').disabled = i===0;
+  document.getElementById('lNext').textContent = i===lessons.length-1 ? 'Bitir 🏆' : 'İleri ▶';
+  document.getElementById('lDots').innerHTML = lessons.map((_,k)=>`<span class="dot ${k===i?'on':state.done.includes(k)?'done':''}"></span>`).join('');
+  countdown('t3',3); countdown('t8',8); countdown('t24',24);
+  speak(L.t+'. '+L.p+' '+L.tip);
+}
+document.getElementById('lPrev').onclick=()=>{ if(lessonIdx>0) showLesson(lessonIdx-1); };
+document.getElementById('lSpeak').onclick=()=>{ const L=lessons[lessonIdx]; speak(L.t+'. '+L.p+' '+L.tip); };
+document.getElementById('lNext').onclick=()=>{
+  if(!state.done.includes(lessonIdx)){ state.done.push(lessonIdx); store.set('done',state.done); syncPlayer(); addStars(1); }
+  if(lessonIdx<lessons.length-1) showLesson(lessonIdx+1);
+  else { confetti(); beep('ok'); speak(`Tebrikler ${who()}! Bütün dersleri bitirdin. Şimdi bilgi yarışmasında kendini dene!`); toast('Tüm dersler bitti! 🏆'); setTimeout(()=>go('quiz'),2500); }
+};
+
+/* ---------- Quiz ---------- */
+const quizQ = [
+ {q:'Sahada her takımdan kaç oyuncu olur?', o:['4','5','6'], a:1, e:'Her takımdan sahada beş oyuncu olur.'},
+ {q:'Üç sayı çizgisinin dışından atılan basket kaç sayıdır?', o:['2 sayı','3 sayı','4 sayı'], a:1, e:'Çizginin dışından atılan basket üç sayıdır.'},
+ {q:'Serbest atış kaç sayıdır?', o:['1 sayı','2 sayı','3 sayı'], a:0, e:'Her serbest atış bir sayıdır.'},
+ {q:'Top elindeyken, sürmeden en fazla kaç adım atabilirsin?', o:['1 adım','2 adım','5 adım'], a:1, e:'En fazla iki adım. Fazlası adım ihlalidir.'},
+ {q:'Topu tuttuktan sonra tekrar sürmeye başlarsan ne olur?', o:['Çift dripling','Sayı','Serbest atış'], a:0, e:'Buna çift dripling denir, top rakibe geçer.'},
+ {q:'Bir oyuncu kaç faul yapınca oyundan çıkar?', o:['3','5','10'], a:1, e:'Beş faul yapan oyuncu oyundan çıkar.'},
+ {q:'Top saha çizgisine değdi. Ne olur?', o:['Oyun devam eder','Top dışarı çıkmıştır','2 sayı olur'], a:1, e:'Çizgi dışarı sayılır, top rakibe geçer.'},
+ {q:'Rakip potanın altındaki boyalı alanda en fazla kaç saniye durabilirsin?', o:['3 saniye','8 saniye','24 saniye'], a:0, e:'Üç saniyeden fazla duramazsın.'},
+ {q:'Topu aldıktan sonra orta çizgiyi kaç saniye içinde geçmelisin?', o:['3 saniye','8 saniye','24 saniye'], a:1, e:'Sekiz saniye içinde orta çizgiyi geçmelisin.'},
+ {q:'Hücumda şut atmak için kaç saniyen var?', o:['10 saniye','24 saniye','60 saniye'], a:1, e:'Yirmi dört saniyen var.'},
+ {q:'Rakibi itmek ne demektir?', o:['Faul','Pas','Ribaunt'], a:0, e:'İtmek fauldür.'},
+ {q:'Maç bittiğinde ne yaparız?', o:['Hakeme kızarız','Rakiple tokalaşırız','Topu fırlatırız'], a:1, e:'Centilmenlik! Rakiple tokalaşırız.'},
+];
+let qi=0, qScore=0, qOrder=[];
+function shuffle(a){ return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]); }
+function startQuiz(){ qOrder=shuffle(quizQ).slice(0,8); qi=0; qScore=0; showQ(); }
+function showQ(){
+  const box=document.getElementById('qBox');
+  document.getElementById('qBar').style.width=(qi/qOrder.length*100)+'%';
+  if(qi>=qOrder.length){
+    const perfect = qScore===qOrder.length;
+    { const p=cur(); if(p && qScore>(p.quiz||0)){ p.quiz=qScore; savePlayers(); checkBadges(); } }
+    box.innerHTML=`<div class="big">${perfect?'🏆':qScore>=5?'🥇':'💪'}</div><h3 style="text-align:center">${qOrder.length} sorudan ${qScore} doğru!</h3>
+    <p style="text-align:center;font-size:18px">${perfect?'Mükemmel! Gerçek bir Doğuş yıldızısın!':qScore>=5?'Çok iyi! Biraz daha çalışırsan tam puan senin!':'Pes etmek yok! Dersleri tekrar et ve yeniden dene.'}</p>
+    <div class="row"><button class="btn orange" style="flex:1" onclick="startQuiz()">Tekrar Oyna 🔁</button></div>`;
+    if(perfect) confetti();
+    speak(`${who()}, ${qOrder.length} sorudan ${qScore} doğru yaptın! ${perfect?'Mükemmel!':'Harika gidiyorsun!'}`);
+    return;
+  }
+  const Q=qOrder[qi];
+  box.innerHTML=`<div style="color:var(--orange);font-weight:800">Soru ${qi+1} / ${qOrder.length}</div><h3>${Q.q}</h3>
+   <div class="opts">${Q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" id="qFb"></div>`;
+  speak(Q.q+' '+Q.o.join(', ')+'?');
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k; box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    const fb=document.getElementById('qFb');
+    if(k===Q.a){ b.classList.add('right'); qScore++; addStars(1); beep('ok'); fb.innerHTML='✅ <b>Süper!</b> '+Q.e; speak('Süper! '+Q.e); }
+    else { b.classList.add('wrong'); box.querySelectorAll('.opt')[Q.a].classList.add('right'); beep('no'); fb.innerHTML='🙂 <b>Olsun!</b> '+Q.e; speak('Olsun! '+Q.e); }
+    fb.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn orange" style="flex:1" id="qNext">Devam ▶</button></div>`);
+    document.getElementById('qNext').onclick=()=>{qi++;showQ();};
+  });
+}
+
+/* ---------- Referee game ---------- */
+const calls=['Adım','Çift dripling','Faul','Top dışarıda','Sayı geçerli!'];
+const scenarios=[
+ {s:'Ali topu tuttu ve sürmeden dört adım koştu.', a:0},
+ {s:'Zeynep topu iki eliyle tuttu, sonra tekrar sürmeye başladı.', a:1},
+ {s:'Savunmacı, şut atan oyuncunun koluna vurdu.', a:2},
+ {s:'Mert top sürerken ayağıyla yan çizgiye bastı.', a:3},
+ {s:'Efe üç sayı çizgisinin dışından attı, top fileye girdi!', a:4},
+ {s:'Can, rakibini omzuyla itip topu aldı.', a:2},
+ {s:'Elif iki eliyle aynı anda top sürdü.', a:1},
+ {s:'Pas, arkadaşının elinden sekip saha dışına gitti.', a:3},
+ {s:'Deniz top sürerken durdu, topu tuttu ve iki adımda turnike attı. Top girdi!', a:4},
+ {s:'Hücumcu oyuncu topu tutup pivot ayağını kaldırdı ve yere koymadan yürüdü.', a:0},
+];
+let ri=0, rScore=0, rOrder=[];
+function startRef(){ rOrder=shuffle(scenarios).slice(0,6); ri=0; rScore=0; showR(); }
+function showR(){
+  const box=document.getElementById('rBox');
+  document.getElementById('rBar').style.width=(ri/rOrder.length*100)+'%';
+  if(ri>=rOrder.length){
+    box.innerHTML=`<div class="big">🧑‍⚖️</div><h3 style="text-align:center">${rOrder.length} karardan ${rScore} doğru!</h3>
+     <p style="text-align:center;font-size:18px">${rScore===rOrder.length?'Harika hakemlik! Düdüğü sana veriyorum! 📣':'İyi iş! Tekrar dene, daha da iyi olacaksın.'}</p>
+     <div class="row"><button class="btn orange" style="flex:1" onclick="startRef()">Tekrar Oyna 🔁</button></div>`;
+    if(rScore===rOrder.length){ confetti(); setFlag('refPerfect'); }
+    speak(`${rOrder.length} karardan ${rScore} doğru verdin!`);
+    return;
+  }
+  const S=rOrder[ri];
+  box.innerHTML=`<div style="color:var(--orange);font-weight:800">Karar ${ri+1} / ${rOrder.length} • Sen hakemsin!</div>
+   <h3>📣 ${S.s}</h3><p style="margin:0 0 10px;font-size:17px">Kararın ne?</p>
+   <div class="opts">${calls.map((c,k)=>`<button class="opt" data-k="${k}">${c}</button>`).join('')}</div><div class="feedback" id="rFb"></div>`;
+  beep('whistle'); speak(S.s+' Kararın ne?');
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k; box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    const fb=document.getElementById('rFb');
+    if(k===S.a){ b.classList.add('right'); rScore++; addStars(2); beep('ok'); fb.innerHTML='✅ <b>Doğru karar!</b> +2 ⭐'; speak('Doğru karar! Tam bir hakem gibi!'); }
+    else { b.classList.add('wrong'); box.querySelectorAll('.opt')[S.a].classList.add('right'); beep('no'); fb.innerHTML=`🙂 Doğru karar: <b>${calls[S.a]}</b>`; speak('Doğru karar: '+calls[S.a]); }
+    fb.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn orange" style="flex:1" id="rNext">Devam ▶</button></div>`);
+    document.getElementById('rNext').onclick=()=>{ri++;showR();};
+  });
+}
+
+/* ---------- Referee signals ---------- */
+function figure(arms){ // arms: SVG paths for arms
+  return `<svg viewBox="0 0 120 110"><circle cx="60" cy="22" r="12" fill="#f2c094"/><rect x="47" y="35" width="26" height="38" rx="8" fill="#16213a"/>
+  <path d="M50 42 L70 42" stroke="#fff" stroke-width="3"/><path d="M50 52 L70 52" stroke="#fff" stroke-width="3"/>
+  <path d="M52 73 L48 104 M68 73 L72 104" stroke="#16213a" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#f2c094" stroke-width="7" stroke-linecap="round" fill="none">${arms}</g></svg>`;
+}
+const signals=[
+ {n:'Adım', d:'İki yumruğunu göğsünün önünde birbirinin etrafında döndür.', arms:'<path d="M48 42 L40 56 L56 58"/><path d="M72 42 L80 50 L64 52"/><circle cx="60" cy="55" r="12" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="4 3"/>'},
+ {n:'Çift dripling', d:'İki elinle, avuçların aşağı bakarak, top sürer gibi yukarı aşağı hareket et.', arms:'<path d="M48 42 L36 60 L36 70"/><path d="M72 42 L84 60 L84 70"/>'},
+ {n:'Faul', d:'Yumruğunu havaya kaldır. Hakem faulü bu şekilde işaret eder.', arms:'<path d="M72 40 L80 20 L80 6"/><path d="M48 42 L40 66"/><circle cx="80" cy="6" r="5" fill="#f2c094"/>'},
+ {n:'Üç sayı denemesi', d:'Bir kolunu kaldırıp üç parmağını göster. Top girerse iki kolunu da kaldırır!', arms:'<path d="M72 40 L84 22 L88 6"/><path d="M48 42 L40 66"/><text x="92" y="12" font-size="12" fill="#ff7a1a" stroke="none">3</text>'},
+ {n:'Sayı geçersiz', d:'Kollarını önünde makas gibi açıp kapat.', arms:'<path d="M48 44 L30 40 L14 44"/><path d="M72 44 L90 40 L106 44"/>'},
+ {n:'24 saniye', d:'Elinle omzuna dokun.', arms:'<path d="M72 40 L82 52 L66 40"/><path d="M48 42 L40 66"/>'},
+ {n:'Mola', d:'Ellerinle "T" harfi yap. Bu, mola demektir.', arms:'<path d="M48 40 L44 18"/><path d="M38 14 L56 22"/><path d="M72 40 L70 66"/>'},
+ {n:'Oyuncu değişikliği', d:'Kollarını göğsünün önünde çapraz yap.', arms:'<path d="M48 42 L70 58"/><path d="M72 42 L50 58"/>'},
+];
+document.getElementById('sigGrid').innerHTML = signals.map((s,i)=>`<button class="sig" data-i="${i}">${figure(s.arms)}<b>${s.n}</b><small>${s.d}</small></button>`).join('');
+document.querySelectorAll('.sig').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, s=signals[i]; beep('whistle'); speak(s.n+'. '+s.d); const p=cur(); if(p){ const got=(p.flags&&p.flags.signals)||[]; if(!got.includes(i)) setFlag('signals', got.concat(i)); } });
+
+
+/* ---------- Shooting game ---------- */
+const cv=document.getElementById('court'), g=cv.getContext('2d');
+const W=360,H=440;
+let G={on:false,score:0,time:45,best:store.get('best',0),power:0,dir:1,spot:0,ball:null,hoopX:180,hoopDir:1,streak:0,last:0,tick:null,raf:0,flash:''};
+document.getElementById('gBest').textContent=G.best;
+const spots=[{x:180,y:330,pts:2,name:'serbest atış çizgisi'},{x:90,y:350,pts:2,name:'sol taraf'},{x:270,y:350,pts:2,name:'sağ taraf'},{x:180,y:395,pts:3,name:'üç sayı çizgisi'},{x:60,y:390,pts:3,name:'sol köşe'},{x:300,y:390,pts:3,name:'sağ köşe'}];
+function zone(){ // sweet zone shrinks with score
+  const w=Math.max(.12,.26-G.score*.004); const c=spots[G.spot].pts===3?.72:.62; return [c-w/2,c+w/2];
+}
+function drawCourt(){
+  g.fillStyle='#f3c58d'; g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(122,50,5,.12)'; g.lineWidth=1;
+  for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  g.strokeStyle='#fff'; g.lineWidth=4;
+  g.fillStyle='rgba(28,53,87,.85)'; g.fillRect(120,40,120,250); g.strokeRect(120,40,120,250);
+  g.beginPath(); g.arc(180,290,50,0,Math.PI); g.stroke();
+  g.beginPath(); g.arc(180,70,300,0.28*Math.PI,0.72*Math.PI); g.stroke();
+  g.beginPath(); g.moveTo(32,40); g.lineTo(32,150); g.moveTo(328,40); g.lineTo(328,150); g.stroke();
+  // logo-ish center text
+  g.fillStyle='rgba(255,255,255,.9)'; g.font='800 18px "Baloo 2", sans-serif'; g.textAlign='center'; g.fillText('DOĞUŞ',180,200);
+  // spot marker
+  const s=spots[G.spot]; g.fillStyle='#e14b3b'; g.beginPath(); g.ellipse(s.x,s.y+16,22,7,0,0,7); g.fill();
+  g.fillStyle='#1c3557'; g.font='800 13px "Baloo 2", sans-serif'; g.fillText(s.pts+' SAYI',s.x,s.y+42);
+}
+function drawHoop(front){
+  const x=G.hoopX;
+  if(!front){
+    g.fillStyle='#fff'; g.fillRect(x-38,4,76,48); g.strokeStyle='#e14b3b'; g.lineWidth=3; g.strokeRect(x-38,4,76,48); g.strokeRect(x-14,24,28,20);
+    g.fillStyle='#1c3557'; g.font='800 10px "Baloo 2", sans-serif'; g.textAlign='center'; g.fillText('DOĞUŞ',x,18);
+  } else {
+    g.strokeStyle='#fff'; g.lineWidth=2;
+    for(let i=0;i<5;i++){ g.beginPath(); g.moveTo(x-20+i*10,52); g.lineTo(x-12+i*6,82); g.stroke(); }
+    g.beginPath(); g.moveTo(x-17,66); g.lineTo(x+17,66); g.stroke();
+    g.strokeStyle='#e14b3b'; g.lineWidth=5; g.beginPath(); g.ellipse(x,52,22,6,0,0,7); g.stroke();
+  }
+}
+function drawBall(x,y,r){
+  g.fillStyle='#e8642a'; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  g.strokeStyle='#7a3205'; g.lineWidth=2; g.stroke();
+  g.beginPath(); g.moveTo(x-r,y); g.lineTo(x+r,y); g.moveTo(x,y-r); g.lineTo(x,y+r); g.stroke();
+}
+function drawMeter(){
+  const [a,b]=zone(); const x0=30,y0=H-22,w=W-60,h=14;
+  g.fillStyle='#fff'; g.fillRect(x0-2,y0-2,w+4,h+4);
+  g.fillStyle='#fde2e2'; g.fillRect(x0,y0,w,h);
+  g.fillStyle='#ffd27a'; g.fillRect(x0+w*(a-.08),y0,w*(b-a+.16),h);
+  g.fillStyle='#22b573'; g.fillRect(x0+w*a,y0,w*(b-a),h);
+  g.fillStyle='#1c3557'; g.fillRect(x0+w*G.power-3,y0-6,6,h+12);
+}
+function frame(t){
+  if(!G.last) G.last=t; const dt=Math.min(40,t-G.last); G.last=t;
+  // hoop moves after 10 points
+  if(G.on && G.score>=10){ const sp=.03+G.score*.0015; G.hoopX+=G.hoopDir*sp*dt; if(G.hoopX>270||G.hoopX<90) G.hoopDir*=-1; }
+  if(G.on && !G.ball){ G.power+=G.dir*dt*(.0009+G.score*.00002); if(G.power>1){G.power=1;G.dir=-1;} if(G.power<0){G.power=0;G.dir=1;} }
+  drawCourt(); drawHoop(false);
+  const s=spots[G.spot];
+  let front=false;
+  if(G.ball){
+    const B=G.ball; B.t+=dt/B.dur; const k=Math.min(1,B.t);
+    const x=B.x0+(B.x1-B.x0)*k, y=B.y0+(B.y1-B.y0)*k - B.arc*4*k*(1-k);
+    const r=15-5*k; front = k>.85 && B.made;
+    if(!front) drawBall(x,y,r);
+    drawHoop(true);
+    if(front) drawBall(x,y+ (k-.85)*120,r);
+    if(k>=1) finishShot();
+  } else { drawHoop(true); if(G.on) drawBall(s.x,s.y,15); }
+  if(G.on) drawMeter();
+  if(G.flash){ g.fillStyle='rgba(28,53,87,.85)'; g.font='800 34px "Baloo 2", sans-serif'; g.textAlign='center'; g.fillText(G.flash,W/2,250); }
+  if(!G.on && !G.ball){ g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(40,170,280,90); g.fillStyle='#1c3557'; g.font='800 22px "Baloo 2", sans-serif'; g.textAlign='center'; g.fillText(G.time<=0?'Süre bitti!':'Hazır mısın?',W/2,205); g.font='600 16px "Baloo 2", sans-serif'; g.fillText(G.time<=0?`${G.score} sayı attın 🏀`:'Başla butonuna bas',W/2,235); }
+  G.raf=requestAnimationFrame(frame);
+}
+function shoot(){
+  if(!G.on || G.ball) return;
+  const [a,b]=zone(), p=G.power, s=spots[G.spot];
+  const made = p>=a && p<=b;
+  const near = !made && p>=a-.08 && p<=b+.08;
+  let x1=G.hoopX, y1=52;
+  if(!made){ const off = p<a ? -1 : 1; x1 = G.hoopX + (near? off*20 : off*55); y1 = near? 50 : (p<a? 110 : 30); }
+  G.ball={x0:s.x,y0:s.y,x1,y1,arc:150+ (s.pts===3?40:0),t:0,dur:900,made,near,pts:s.pts};
+  beep('whistle');
+}
+function finishShot(){
+  const B=G.ball; G.ball=null;
+  if(B.made){
+    G.score+=B.pts; G.streak++; beep('ok');
+    G.flash = B.pts===3 ? 'ÜÇLÜK! +3' : 'BASKET! +2';
+    const lines = B.pts===3 ? ['Üç sayı! Muhteşem!','Uzaktan bomba!'] : ['Basket!','Süper atış!','Fileleri salladın!'];
+    if(G.streak===3){ speak('Üst üste üç basket! Alev aldın!'); setFlag('streak3'); } else speak(lines[Math.floor(Math.random()*lines.length)]);
+    G.spot = Math.floor(Math.random()*spots.length);
+    if(G.score>=10 && G.score-B.pts<10) speak('Dikkat! Pota artık hareket ediyor!');
+  } else {
+    G.streak=0; beep('no'); G.flash = B.near ? 'Çemberden döndü!' : 'Kaçtı!';
+    speak(B.near ? 'Çok yaklaştın!' : 'Olsun, tekrar dene!');
+  }
+  document.getElementById('gScore').textContent=G.score;
+  setTimeout(()=>G.flash='',700);
+}
+function gameStart(){
+  G.on=true; G.score=0; G.time=45; G.streak=0; G.spot=0; G.hoopX=180; G.ball=null; G.power=0;
+  document.getElementById('gScore').textContent=0; document.getElementById('gTime').textContent=45;
+  document.getElementById('gStart').textContent='Yeniden Başla 🔁';
+  speak('Hazır ol! Güç çubuğu yeşildeyken dokun!');
+  clearInterval(G.tick);
+  G.tick=setInterval(()=>{ G.time--; document.getElementById('gTime').textContent=G.time; if(G.time<=0) gameEnd(); },1000);
+}
+function gameEnd(){
+  clearInterval(G.tick); G.on=false;
+  const stars=Math.floor(G.score/6); if(stars) addStars(stars);
+  let msg=`Süre bitti! ${G.score} sayı attın.`;
+  if(G.score>G.best){ G.best=G.score; store.set('best',G.best); syncPlayer(); document.getElementById('gBest').textContent=G.best; msg+=' Yeni rekor! Tebrikler!'; confetti(); }
+  if(stars) msg+=` ${stars} yıldız kazandın!`;
+  document.getElementById('gMsg').innerHTML=msg; speak(msg);
+}
+function gameShow(){ cancelAnimationFrame(G.raf); G.last=0; G.raf=requestAnimationFrame(frame); }
+function gameStop(){ clearInterval(G.tick); G.on=false; G.ball=null; cancelAnimationFrame(G.raf); }
+document.getElementById('gStart').onclick=gameStart;
+cv.addEventListener('pointerdown',e=>{ e.preventDefault(); shoot(); });
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && document.getElementById('game').classList.contains('active')){ e.preventDefault(); shoot(); } });
+
+/* ---------- Players & leaderboard ---------- */
+let players = store.get('players', null);
+if(!Array.isArray(players)){
+  players=[];
+  if(state.name) players.push({id:'p'+Date.now(),name:state.name,team:state.team,stars:state.stars,done:state.done||[],best:store.get('best',0),quiz:0});
+  store.set('players',players);
+}
+let curId = store.get('cur', players[0] ? players[0].id : '');
+function cur(){ return players.find(p=>p.id===curId); }
+function savePlayers(){ store.set('players',players); store.set('cur',curId); }
+function syncPlayer(){ const p=cur(); if(!p) return; p.stars=state.stars; p.done=state.done.slice(); p.best=G.best; savePlayers(); checkBadges(); }
+function loadCurrent(){
+  const p=cur();
+  state.name=p?p.name:''; state.team=p?p.team:'U10';
+  state.stars=p?(p.stars||0):0; state.done=p?(p.done||[]).slice():[]; G.best=p?(p.best||0):0;
+  renderStars(); document.getElementById('gBest').textContent=G.best;
+  greet(); renderChips();
+}
+function renderChips(){
+  const box=document.getElementById('playerChips');
+  box.innerHTML = players.length
+    ? players.map(p=>`<button class="chip ${p.id===curId?'on':''}" data-id="${p.id}">${esc(p.name)} · ${esc(p.team)}</button>`).join('')
+    : '<span style="color:#7b8496">Henüz oyuncu yok. Adını yaz ve ekle!</span>';
+  box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    curId=c.dataset.id; savePlayers(); loadCurrent(); beep('ok'); speak(`Merhaba ${state.name}! Hazır mısın?`);
+  });
+}
+document.getElementById('saveName').onclick=()=>{
+  const name=document.getElementById('nameInput').value.trim().slice(0,20);
+  const team=document.getElementById('teamSel').value;
+  if(!name){ toast('Önce adını yaz ✍️'); return; }
+  let p=players.find(x=>x.name.toLocaleLowerCase('tr')===name.toLocaleLowerCase('tr') && x.team===team);
+  if(!p){
+    if(players.length>=40){ toast('En fazla 40 oyuncu eklenebilir'); return; }
+    p={id:'p'+Date.now()+Math.floor(Math.random()*999),name,team,stars:0,done:[],best:0,quiz:0};
+    players.push(p);
+  }
+  curId=p.id; savePlayers(); loadCurrent();
+  document.getElementById('nameInput').value='';
+  setTimeout(checkBadges,1200);
+  speak(`Hoş geldin ${name}! Doğuş ${team} takımına katıldın!`); beep('ok'); confetti();
+};
+
+const metrics=[
+  {k:'stars',t:'⭐ Yıldız',say:'Yıldız',v:p=>p.stars||0,u:'yıldız'},
+  {k:'best',t:'🎯 Atış Rekoru',say:'Atış rekoru',v:p=>p.best||0,u:'sayı'},
+  {k:'done',t:'📚 Dersler',say:'Dersler',v:p=>(p.done||[]).length,u:'/ '+lessons.length},
+  {k:'quiz',t:'❓ Yarışma',say:'Bilgi yarışması',v:p=>p.quiz||0,u:'/ 8'},
+];
+let bMetric='stars', bTeam='Hepsi', bEdit=false, bConfirm='';
+function renderBoard(announce){
+  syncPlayer();
+  document.getElementById('metricTabs').innerHTML=metrics.map(m=>`<button class="tab ${m.k===bMetric?'on':''}" data-m="${m.k}">${m.t}</button>`).join('');
+  document.getElementById('teamTabs').innerHTML=['Hepsi','U10','U12'].map(t=>`<button class="tab ${t===bTeam?'on':''}" data-t="${t}">${t==='Hepsi'?'👥 Hepsi':t}</button>`).join('');
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{bMetric=b.dataset.m;renderBoard(true);});
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{bTeam=b.dataset.t;renderBoard(true);});
+  const M=metrics.find(m=>m.k===bMetric);
+  const list=players.filter(p=>bTeam==='Hepsi'||p.team===bTeam).map(p=>({p,v:M.v(p)}))
+    .sort((a,b)=>b.v-a.v||a.p.name.localeCompare(b.p.name,'tr'));
+  const pod=document.getElementById('podium'), lb=document.getElementById('lbList'), note=document.getElementById('lbNote');
+  if(!list.length){ pod.innerHTML=''; lb.innerHTML='<div class="lrow">Bu listede henüz oyuncu yok. Ana sayfadan oyuncu ekle!</div>'; note.textContent=''; return; }
+  const slot=(i,cls,md)=> list[i] ? `<div class="pod ${cls}"><div class="md">${md}</div><div class="nm">${esc(list[i].p.name)}</div><div class="vl">${list[i].v} ${M.u}</div></div>` : '<div></div>';
+  pod.innerHTML = slot(1,'p2','🥈')+slot(0,'p1','🥇')+slot(2,'p3','🥉');
+  lb.innerHTML = list.map((x,i)=>{
+    const ask = bConfirm===x.p.id;
+    const right = bEdit
+      ? (ask ? `<button class="btn" style="background:#b91c1c;padding:6px 10px;font-size:15px" data-del="${x.p.id}">Sil</button><button class="btn ghost" style="padding:6px 10px;font-size:15px" data-cancel="1">Vazgeç</button>`
+             : `<button class="del" data-ask="${x.p.id}" aria-label="Sil">✖</button>`)
+      : `<span class="lval">${x.v} ${M.u}</span>`;
+    return `<div class="lrow ${x.p.id===curId?'me':''}"><span class="rk">${i+1}</span><span class="lname">${topRank(x.p)?topRank(x.p).em+' ':''}${esc(x.p.name)}<small>${esc(x.p.team)}</small></span>${right}</div>`;
+  }).join('');
+  lb.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{bConfirm=b.dataset.ask;renderBoard();});
+  lb.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{bConfirm='';renderBoard();});
+  lb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    players=players.filter(p=>p.id!==b.dataset.del);
+    if(curId===b.dataset.del) curId=players[0]?players[0].id:'';
+    bConfirm=''; savePlayers(); loadCurrent(); renderBoard(); toast('Oyuncu silindi');
+  });
+  note.textContent = 'Sıralama bu cihazdaki oyuncuları gösterir. Arkadaşların da aynı cihazda kendi adıyla oynayabilir.';
+  if(announce && list[0].v>0) speak(`${M.say} sıralamasında lider ${list[0].p.name}! Tebrikler!`);
+}
+document.getElementById('lbEdit').onclick=()=>{
+  bEdit=!bEdit; bConfirm='';
+  document.getElementById('lbEdit').textContent = bEdit?'✅ Bitti':'✏️ Oyuncuları düzenle';
+  renderBoard();
+};
+loadCurrent();
+
+/* ---------- Badges ---------- */
+const badges=[
+  {id:'r1',kind:'rank',name:'Çaylak',em:'🌱',col:'#22b573',need:'5 yıldız topla',test:p=>(p.stars||0)>=5},
+  {id:'r2',kind:'rank',name:'Oyun Kurucu',em:'🏀',col:'#e8642a',need:'15 yıldız topla',test:p=>(p.stars||0)>=15},
+  {id:'r3',kind:'rank',name:'Kaptan',em:'🧢',col:'#2a6fdb',need:'30 yıldız topla',test:p=>(p.stars||0)>=30},
+  {id:'r4',kind:'rank',name:'Yıldız Oyuncu',em:'🌟',col:'#9b51e0',need:'50 yıldız topla',test:p=>(p.stars||0)>=50},
+  {id:'r5',kind:'rank',name:'Efsane Doğuşlu',em:'👑',col:'#e3a000',need:'80 yıldız topla',test:p=>(p.stars||0)>=80},
+  {id:'s1',kind:'task',name:'Kural Ustası',em:'📚',col:'#1c3557',need:'12 dersin hepsini bitir',test:p=>(p.done||[]).length>=lessons.length},
+  {id:'s2',kind:'task',name:'Bilgi Kupası',em:'🏆',col:'#e14b3b',need:'Yarışmada 8 sorunun 8\'ini bil',test:p=>(p.quiz||0)>=8},
+  {id:'s3',kind:'task',name:'Altın Düdük',em:'📣',col:'#0f9d8a',need:'Hakem Ol oyununda hepsini doğru bil',test:p=>!!(p.flags&&p.flags.refPerfect)},
+  {id:'s4',kind:'task',name:'İşaret Ustası',em:'🙌',col:'#d6336c',need:'8 hakem işaretinin hepsine dokun',test:p=>((p.flags&&p.flags.signals)||[]).length>=signals.length},
+  {id:'s5',kind:'task',name:'Keskin Nişancı',em:'🎯',col:'#c2410c',need:'Atış oyununda 20 sayı yap',test:p=>(p.best||0)>=20},
+  {id:'s6',kind:'task',name:'Alev Aldı',em:'🔥',col:'#ef4444',need:'Üst üste 3 basket at',test:p=>!!(p.flags&&p.flags.streak3)},
+  {id:'s7',kind:'task',name:'Takım Arkadaşı',em:'🤝',col:'#64748b',need:'Oyuncu olarak kaydol',test:p=>true},
+];
+function badgeSVG(b,locked){
+  const c = locked ? '#c9d0db' : b.col;
+  return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 70 L20 110 L38 100 L50 112 L52 72 Z" fill="${locked?'#d7dce4':'#e14b3b'}"/>
+    <path d="M70 70 L80 110 L62 100 L50 112 L48 72 Z" fill="${locked?'#c9d0db':'#1c3557'}"/>
+    <circle cx="50" cy="46" r="42" fill="${c}"/>
+    <circle cx="50" cy="46" r="34" fill="#fff" opacity="${locked?.7:.95}"/>
+    <circle cx="50" cy="46" r="34" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="4 4"/>
+    <text x="50" y="58" font-size="34" text-anchor="middle" ${locked?'opacity=".35"':''}>${locked?'🔒':b.em}</text>
+  </svg>`;
+}
+let badgeQueue=[], badgeShowing=false;
+function checkBadges(){
+  const p=cur(); if(!p) return;
+  p.badges = p.badges || [];
+  const fresh = badges.filter(b=>!p.badges.includes(b.id) && b.test(p));
+  if(!fresh.length) return;
+  fresh.forEach(b=>p.badges.push(b.id));
+  store.set('players',players);
+  badgeQueue.push(...fresh); if(!badgeShowing) nextBadge();
+}
+function nextBadge(){
+  const b=badgeQueue.shift(); const m=document.getElementById('badgeModal');
+  if(!b){ badgeShowing=false; m.classList.remove('show'); return; }
+  badgeShowing=true;
+  document.getElementById('bmArt').innerHTML=badgeSVG(b,false);
+  document.getElementById('bmName').textContent=b.name;
+  document.getElementById('bmNeed').textContent=b.need+' ✔';
+  m.classList.add('show'); confetti(); beep('ok');
+  speak(`Tebrikler ${state.name}! Yeni rozet kazandın: ${b.name}!`);
+}
+document.getElementById('bmOk').onclick=nextBadge;
+function setFlag(k,val){ const p=cur(); if(!p) return; p.flags=p.flags||{}; p.flags[k]=val===undefined?true:val; store.set('players',players); checkBadges(); }
+function topRank(p){ const r=badges.filter(b=>b.kind==='rank' && (p.badges||[]).includes(b.id)); return r.length? r[r.length-1] : null; }
+function renderBadges(){
+  const p=cur();
+  const own = p ? (p.badges||[]) : [];
+  const head=document.getElementById('bdHead');
+  if(!p){ head.innerHTML='Rozet kazanmak için önce ana sayfadan <b>oyuncu ekle</b>!'; }
+  else {
+    const tr=topRank(p);
+    head.innerHTML=`<b>${esc(p.name)}</b>, ${own.length} / ${badges.length} rozetin var! ${tr?`Rütben: <b>${tr.em} ${tr.name}</b>`:''}`;
+  }
+  const card=b=>{ const has=own.includes(b.id); return `<div class="badge ${has?'':'locked'}">${badgeSVG(b,!has)}<b>${b.name}</b><small>${b.need}</small></div>`; };
+  document.getElementById('bdRank').innerHTML=badges.filter(b=>b.kind==='rank').map(card).join('');
+  document.getElementById('bdTask').innerHTML=badges.filter(b=>b.kind==='task').map(card).join('');
+  // progress to next rank
+  const next=badges.find(b=>b.kind==='rank' && !own.includes(b.id));
+  const bar=document.getElementById('bdNext');
+  if(p && next){ const need=parseInt(next.need); const pct=Math.min(100,Math.round((state.stars/need)*100));
+    bar.innerHTML=`Sıradaki rütbe <b>${next.em} ${next.name}</b>: ${state.stars} / ${need} ⭐<div class="progress" style="margin-top:6px"><div style="width:${pct}%"></div></div>`; }
+  else bar.innerHTML = p ? 'Bütün rütbeleri topladın! Sen bir efsanesin! 👑' : '';
+}
+
+/* ---------- Android back button ---------- */
+if(IS_NATIVE && CAP.Plugins && CAP.Plugins.App){
+  CAP.Plugins.App.addListener('backButton',()=>{
+    const m=document.getElementById('badgeModal');
+    if(m.classList.contains('show')){ nextBadge(); return; }
+    if(curScreen!=='home') go('home'); else CAP.Plugins.App.exitApp();
+  });
+  CAP.Plugins.App.addListener('pause',()=>{ stopSpeak(); if(G.on) gameEnd(); });
+}
+document.getElementById('resetAll').onclick=()=>{ state.stars=0; state.done=[]; G.best=0; const p=cur(); if(p){ p.quiz=0; p.badges=[]; p.flags={}; } store.set('stars',0); store.set('done',[]); store.set('best',0); syncPlayer(); renderStars(); document.getElementById('gBest').textContent=0; toast('Sıfırlandı'); };
+
+/* first greeting needs a tap on most phones (browser rule) */
+document.addEventListener('click', function first(){ document.removeEventListener('click', first); }, {once:true});
+</script>
+</body>
+</html>

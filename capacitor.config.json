@@ -1,0 +1,6 @@
+{
+  "appId": "com.dogusbasketbol.kaptansafak",
+  "appName": "Kaptan Şafak",
+  "webDir": "www",
+  "android": { "backgroundColor": "#fff7ec" }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kaptan-safak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kaptan Şafak - Doğuş Basketbol Kural Okulu",
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@fontsource/baloo-2": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}
