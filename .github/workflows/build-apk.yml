@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,7 +32,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon -PbuildNumber=${{ github.run_number }}
 
       - name: APK dosyasını adlandır
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Kaptan-Safak.apk
@@ -38,3 +41,14 @@ jobs:
         with:
           name: Kaptan-Safak-APK
           path: Kaptan-Safak.apk
+
+      - name: Sürüm (Release) sayfasına koy
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Kaptan Şafak 1.0.${{ github.run_number }}
+          body: |
+            Telefona kurmak için aşağıdaki **Kaptan-Safak.apk** dosyasına dokunun.
+            Değişiklik: ${{ github.event.head_commit.message }}
+          files: Kaptan-Safak.apk
+          make_latest: true
